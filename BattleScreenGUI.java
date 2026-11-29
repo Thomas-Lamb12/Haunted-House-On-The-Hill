@@ -7,7 +7,7 @@ import static hauntedhousehill.Enemy.*;
 import static hauntedhousehill.Player.*;
 import static hauntedhousehill.Entity.*;
 
-public class BattleScreenGUI extends TextBoxScreen
+public class BattleScreenGUI
 {
     JFrame battleScreen;
     JPanel enemyPanel;
@@ -42,7 +42,7 @@ public class BattleScreenGUI extends TextBoxScreen
     public BattleScreenGUI(Player thePlayer)
     {
         
-      if(thePlayer.getKills() == 3)
+      if(thePlayer.getKills() >= 3)
       {
         battleScreen.dispose();
         new TextBoxScreen2(thePlayer);
@@ -140,7 +140,7 @@ public class BattleScreenGUI extends TextBoxScreen
                 if(currentEnemy.getCurrentHp() <= 0)
                 {
                     int killCounter = thePlayer.getKills() + 1;
-                    if(thePlayer.getExp() == 3)
+                    if(killCounter >= 3)
                     {
                         new TextBoxScreen2(thePlayer);
                         battleScreen.dispose();
@@ -148,6 +148,7 @@ public class BattleScreenGUI extends TextBoxScreen
                     else
                     {
                         new BattleScreenGUI(thePlayer);
+                        battleScreen.dispose();
                     }
                 }
             });

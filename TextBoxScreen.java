@@ -14,7 +14,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
-public class TextBoxScreen extends CharacterCreationScreen
+public class TextBoxScreen 
 {   
     JFrame textBoxScreen;
     JPanel textBoxPanel;

@@ -21,6 +21,7 @@ public class TextBoxScreen2
     
     public TextBoxScreen2(Player thePlayer)
     {
+        Player thePlayer1 = thePlayer;
         textBoxScreen = new JFrame();
         textBoxScreen.setSize(1400,900);
         textBoxScreen.setTitle("Haunted House On The Hill");

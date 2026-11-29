@@ -16,7 +16,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
-public class CharacterCreationScreen extends StartScreenGUI
+public class CharacterCreationScreen
 {
     JFrame charCreateScreen;
     JPanel selectClassPanel;
