@@ -59,7 +59,7 @@ public class BossTextScreen {
         continueButtonPanel.add(continueButton);
         textBoxScreen.add(continueButtonPanel);
         continueButton.addActionListener((ActionEvent e) -> {
-            new BattleScreenGUI(thePlayer);
+            new bossBattleScreenGUI(thePlayer);
             textBoxScreen.setVisible(false);
         });
 

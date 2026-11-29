@@ -64,7 +64,7 @@ public class CharacterCreationScreen extends StartScreenGUI
             SwingUtilities.invokeLater(() -> {
                 Player thePlayer3 = createPlayer(3);
                 new TextBoxScreen(thePlayer3);
-                charCreateScreen.setVisible(false);
+                charCreateScreen.dispose();
             });
         });
         
@@ -81,7 +81,7 @@ public class CharacterCreationScreen extends StartScreenGUI
             SwingUtilities.invokeLater(() -> {
                 Player thePlayer2 = createPlayer(2);
                 new TextBoxScreen(thePlayer2);
-                charCreateScreen.setVisible(false);
+                charCreateScreen.dispose();
             });
         });
         
@@ -98,7 +98,7 @@ public class CharacterCreationScreen extends StartScreenGUI
             SwingUtilities.invokeLater(() -> {
                 Player thePlayer = createPlayer(1);
                 new TextBoxScreen(thePlayer);
-                charCreateScreen.setVisible(false);
+                charCreateScreen.dispose();
             });
         });
         
@@ -115,7 +115,7 @@ public class CharacterCreationScreen extends StartScreenGUI
             SwingUtilities.invokeLater(() -> {
                 Player thePlayer4 = createPlayer(4);
                 new TextBoxScreen(thePlayer4);
-                charCreateScreen.setVisible(false);
+                charCreateScreen.dispose();
             });
         });
       
@@ -126,6 +126,10 @@ public class CharacterCreationScreen extends StartScreenGUI
     public static void main(String[] args) 
     {
         
+    }
+
+    void setVisible(boolean b) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     
 }

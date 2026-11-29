@@ -42,8 +42,15 @@ public class BattleScreenGUI extends TextBoxScreen
     public BattleScreenGUI(Player thePlayer)
     {
         
-        Enemy currentEnemy;
-        currentEnemy = pullEnemyT1();
+      if(thePlayer.getKills() == 3)
+      {
+        battleScreen.dispose();
+        new TextBoxScreen2(thePlayer);
+      }
+        
+        
+        Enemy currentEnemy = pullEnemyT1();
+        
         
         battleScreen = new JFrame();
         battleScreen.setSize(1400,900);
@@ -70,7 +77,7 @@ public class BattleScreenGUI extends TextBoxScreen
         enemyHPPanel = new JPanel();
         enemyHPPanel.setBounds(180,10,250,50);
         enemyHPPanel.setBackground(Color.green);
-        int enemyHp = currentEnemy.getMaxHp();
+        int enemyHp = currentEnemy.getCurrentHp();
         enemyHPAmount = new JLabel(String.valueOf(enemyHp));
         enemyHPAmount.setForeground(Color.black);
         enemyHPAmount.setFont(amountFont);
@@ -89,7 +96,7 @@ public class BattleScreenGUI extends TextBoxScreen
         HPPanel = new JPanel();
         HPPanel.setBounds(180,550,250,50);
         HPPanel.setBackground(Color.green);
-        int hp = thePlayer.getMaxHp();
+        int hp = thePlayer.getCurrentHp();
         HPAmount = new JLabel(String.valueOf(hp));
         HPAmount.setForeground(Color.black);
         HPAmount.setFont(amountFont);
@@ -108,7 +115,7 @@ public class BattleScreenGUI extends TextBoxScreen
         APPanel = new JPanel();
         APPanel.setBounds(1040,550,250,50);
         APPanel.setBackground(Color.blue);
-        int ap = thePlayer.getMaxAp();
+        int ap = thePlayer.getCurrentAp();
         APLabel = new JLabel(String.valueOf(ap));
         APLabel.setForeground(Color.black);
         APLabel.setFont(amountFont);
@@ -125,9 +132,24 @@ public class BattleScreenGUI extends TextBoxScreen
         attackPanel.add(attackButton);
         battleScreen.add(attackPanel);
         attackButton.addActionListener((ActionEvent e) -> {
-            SwingUtilities.invokeLater(() -> {
-            thePlayer.attackTarget(currentEnemy, thePlayer);
-            currentEnemy.attackTarget(thePlayer);
+            SwingUtilities.invokeLater(() -> {     
+                thePlayer.attackTarget(currentEnemy);
+                currentEnemy.attackTarget(thePlayer);
+                HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
+                enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
+                if(currentEnemy.getCurrentHp() <= 0)
+                {
+                    int killCounter = thePlayer.getKills() + 1;
+                    if(thePlayer.getExp() == 3)
+                    {
+                        new TextBoxScreen2(thePlayer);
+                        battleScreen.dispose();
+                    }
+                    else
+                    {
+                        new BattleScreenGUI(thePlayer);
+                    }
+                }
             });
         });
         
@@ -142,6 +164,7 @@ public class BattleScreenGUI extends TextBoxScreen
         battleScreen.add(skillPanel);
         skillButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
+                
                 
             });
         });
@@ -167,10 +190,7 @@ public class BattleScreenGUI extends TextBoxScreen
         defendPanel.add(statButton);
         battleScreen.add(defendPanel);
         */
-        if(currentEnemy.getMaxHp() <= 0)
-        {
-            new BattleScreenGUI(thePlayer);
-        }
+        
         battleScreen.setVisible(true);
         
         

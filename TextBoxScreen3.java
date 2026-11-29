@@ -17,7 +17,7 @@ public class TextBoxScreen3 {
     JTextArea textBox;
     Font buttonFont = new Font("Arial", Font.PLAIN, 30);
     JButton continueButton;
-    public TextBoxScreen3()
+    public TextBoxScreen3(Player thePlayer)
     {
         textBoxScreen = new JFrame();
         textBoxScreen.setSize(1400,900);
@@ -59,7 +59,7 @@ public class TextBoxScreen3 {
         continueButtonPanel.add(continueButton);
         textBoxScreen.add(continueButtonPanel);
         continueButton.addActionListener((ActionEvent e) -> {
-           new BattleScreenGUI();
+           new BattleScreenGUI3(thePlayer);
            textBoxScreen.setVisible(false);
         });
 
