@@ -42,7 +42,6 @@ public class BattleScreenGUI extends TextBoxScreen
     public BattleScreenGUI(Player thePlayer)
     {
         
-        Player thePlayer1 = thePlayer;
         Enemy currentEnemy;
         currentEnemy = pullEnemyT1();
         
@@ -128,6 +127,7 @@ public class BattleScreenGUI extends TextBoxScreen
         attackButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
             thePlayer.attackTarget(currentEnemy, thePlayer);
+            currentEnemy.attackTarget(thePlayer);
             });
         });
         
@@ -169,7 +169,7 @@ public class BattleScreenGUI extends TextBoxScreen
         */
         if(currentEnemy.getMaxHp() <= 0)
         {
-            new BattleScreenGUI(thePlayer1);
+            new BattleScreenGUI(thePlayer);
         }
         battleScreen.setVisible(true);
         

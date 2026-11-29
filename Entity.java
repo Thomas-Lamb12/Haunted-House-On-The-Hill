@@ -132,21 +132,7 @@ public class Entity {
         this.currentHp = Math.max(0, currentHp - damage);
         if (this.id > 0 && this.currentHp <= 0){
             thePlayer.gainExp();
-            if (thePlayer.level == 1){
-            Enemy.pullEnemyT1();
-            }
-            if (thePlayer.level == 2){
-            Enemy.pullEnemyT2();
-            }
-            if (thePlayer.level == 3){
-            Enemy.pullEnemyT3();
-            }
-            if (thePlayer.level == 4){
-            Enemy.pullEnemyT4();
-            }
-            else{
-                Enemy.createBoss(thePlayer);
-            }
+            thePlayer.kills ++;
             }
     }
     // this one is for the player taking damage
@@ -172,4 +158,21 @@ public class Entity {
             this.currentHp = this.maxHp;
         }
     }
+    
+    /*  if (thePlayer.level == 1){
+            Enemy.pullEnemyT1();
+            }
+            if (thePlayer.level == 2){
+            Enemy.pullEnemyT2();
+            }
+            if (thePlayer.level == 3){
+            Enemy.pullEnemyT3();
+            }
+            if (thePlayer.level == 4){
+            Enemy.pullEnemyT4();
+            }
+            else{
+                Enemy.createBoss(thePlayer);
+            }
+            */
 }

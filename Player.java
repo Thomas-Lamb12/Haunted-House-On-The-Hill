@@ -10,10 +10,12 @@ public class Player extends Entity {
     protected int currentAp;
     protected int level;
     protected int exp;
-
+    protected int kills;
+    
     public Player(
             String cClass,
             String name,
+            int kills,
             int id,
             int maxHp,
             int currentHp,
@@ -28,6 +30,7 @@ public class Player extends Entity {
         super(name,id,maxHp,currentHp,attack,speed,defence);
 
         this.cClass = cClass;
+        this.kills = kills;
         this.maxAp = maxAp;
         this.currentAp = maxAp;
         this.level = level;
@@ -73,6 +76,9 @@ public class Player extends Entity {
     public int getExp(){
         return exp;
     }
+    public int getKills(){
+        return kills;
+    }
     
     // setters
     public void setCClass(String newC){
@@ -89,6 +95,9 @@ public class Player extends Entity {
     }
     public void setExp(int newExp){
         this.exp = newExp;
+    }
+    public void setKills(int newKills){
+        this.kills = newKills;
     }
     
     // important method for player level up, calls levelUp if exp > 3
@@ -132,27 +141,27 @@ public class Player extends Entity {
     public static Player createPlayer(int classChoice){
         if (classChoice == 1){
             Player thePlayer = new Player(
-            "Jobless", "empty", 0, 100, 100, 8, 15, 3, 1, 0, 30, 30);
+            "Jobless", "empty", 0, 0, 100, 100, 8, 15, 3, 1, 0, 30, 30);
             return thePlayer;
         }
         if (classChoice == 2){
             Player thePlayer = new Player(
-            "Boxer", "empty", 0, 80, 80, 12, 20, 1, 1, 0, 20, 20);
+            "Boxer", "empty", 0, 0, 80, 80, 12, 20, 1, 1, 0, 20, 20);
             return thePlayer;
         }
         if (classChoice == 3){
             Player thePlayer = new Player(
-            "Doctor", "empty", 0, 80, 80, 6, 12, 5, 1, 0, 20, 20);
+            "Doctor", "empty", 0, 0, 80, 80, 6, 12, 5, 1, 0, 20, 20);
             return thePlayer;
         }
         if (classChoice == 4){
             Player thePlayer = new Player(
-            "Detective", "empty", 0, 120, 120, 6, 20, 1, 1, 0, 50, 50);
+            "Detective", "empty", 0, 0, 120, 120, 6, 20, 1, 1, 0, 50, 50);
             return thePlayer;
         }
         else{
             Player thePlayer = new Player(
-            "FIXME", "FIXME", 0, 1000, 1000, 800, 150, 300, 1, 0, 300, 300);
+            "FIXME", "FIXME", 0, 0, 1000, 1000, 800, 150, 300, 1, 0, 300, 300);
             return thePlayer;
         }
     }

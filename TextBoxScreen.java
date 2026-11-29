@@ -85,8 +85,4 @@ public class TextBoxScreen extends CharacterCreationScreen
         
         textBoxScreen.setVisible(true);
     }
-    public static void main(String[] args) 
-    {
-    }
-    
 }
