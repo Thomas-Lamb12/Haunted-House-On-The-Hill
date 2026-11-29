@@ -14,7 +14,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
-public class TextBoxScreen
+public class TextBoxScreen extends CharacterCreationScreen
 {   
     JFrame textBoxScreen;
     JPanel textBoxPanel;
@@ -23,8 +23,9 @@ public class TextBoxScreen
     Font buttonFont = new Font("Arial", Font.PLAIN, 30);
     JButton continueButton;
     
-    public TextBoxScreen()
+    public TextBoxScreen(Player thePlayer)
     {
+        Player thePlayer1 = thePlayer;
         textBoxScreen = new JFrame();
         textBoxScreen.setSize(1400,900);
         textBoxScreen.setTitle("Haunted House On The Hill");
@@ -72,7 +73,7 @@ public class TextBoxScreen
         textBoxScreen.add(continueButtonPanel);
         continueButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
-                new BattleScreenGUI();
+                new BattleScreenGUI(thePlayer);
                 textBoxScreen.setVisible(false);
             });
         });
@@ -82,7 +83,6 @@ public class TextBoxScreen
     }
     public static void main(String[] args) 
     {
-        new TextBoxScreen();
     }
     
 }

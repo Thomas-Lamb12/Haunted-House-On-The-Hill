@@ -7,15 +7,20 @@ import static hauntedhousehill.Enemy.*;
 import static hauntedhousehill.Player.*;
 import static hauntedhousehill.Entity.*;
 
-public class BattleScreenGUI 
+public class BattleScreenGUI extends TextBoxScreen
 {
     JFrame battleScreen;
     JPanel enemyPanel;
+    JPanel enemyHPPanel;
+    JLabel enemyHPLabel;
+    JLabel enemyHPAmount;
+    JPanel enemyHPAmountPanel;
     JPanel HPPanel;
     JLabel HPLabel;
     JLabel HPAmount;
     JPanel HPAmountPanel;
     JPanel APPanel;
+    JLabel APLabel;
     JLabel APAmount;
     JPanel APAmountPanel;
     Font amountFont = new Font("Arial", Font.PLAIN,30);
@@ -30,9 +35,14 @@ public class BattleScreenGUI
     /*JPanel defendPanel;
     JButton defendButton;
     */
-    
-    public BattleScreenGUI()
+
+    public BattleScreenGUI(Player thePlayer)
     {
+      
+        Player thePlayer1 = thePlayer;
+        Enemy currentEnemy;
+        currentEnemy = pullEnemyT1();
+        
         battleScreen = new JFrame();
         battleScreen.setSize(1400,900);
         battleScreen.setTitle("Haunted House On The Hill");
@@ -45,6 +55,25 @@ public class BattleScreenGUI
         enemyPanel.setBounds(90,25,1200,500);
         enemyPanel.setBackground(Color.pink);
         battleScreen.add(enemyPanel);
+        enemyHPAmountPanel = new JPanel();
+        enemyHPAmountPanel.setBounds(90,10,100,50);
+        enemyHPAmountPanel.setBackground(Color.white);
+        String name = currentEnemy.getName();
+        enemyHPLabel = new JLabel(name);
+        enemyHPLabel.setForeground(Color.black);
+        enemyHPAmountPanel.add(enemyHPLabel);
+        enemyHPLabel.setFont(amountFont);
+        enemyPanel.add(enemyHPAmountPanel);
+        
+        enemyHPPanel = new JPanel();
+        enemyHPPanel.setBounds(180,10,250,50);
+        enemyHPPanel.setBackground(Color.green);
+        int enemyHp = currentEnemy.getMaxHp();
+        enemyHPAmount = new JLabel(String.valueOf(enemyHp));
+        enemyHPAmount.setForeground(Color.black);
+        enemyHPAmount.setFont(amountFont);
+        enemyHPPanel.add(enemyHPAmount);
+        enemyPanel.add(enemyHPPanel);
         
         HPAmountPanel = new JPanel();
         HPAmountPanel.setBounds(90,550,100,50);
@@ -58,9 +87,11 @@ public class BattleScreenGUI
         HPPanel = new JPanel();
         HPPanel.setBounds(180,550,250,50);
         HPPanel.setBackground(Color.green);
-        HPAmount = newJLabel());
-        HPAmount.setForeground();
+        int hp = thePlayer.getMaxHp();
+        HPAmount = new JLabel(String.valueOf(hp));
+        HPAmount.setForeground(Color.black);
         HPAmount.setFont(amountFont);
+        HPPanel.add(HPAmount);
         battleScreen.add(HPPanel);
         
         APAmountPanel = new JPanel();
@@ -75,6 +106,11 @@ public class BattleScreenGUI
         APPanel = new JPanel();
         APPanel.setBounds(1040,550,250,50);
         APPanel.setBackground(Color.blue);
+        int ap = thePlayer.getMaxAp();
+        APLabel = new JLabel(String.valueOf(ap));
+        APLabel.setForeground(Color.black);
+        APLabel.setFont(amountFont);
+        APPanel.add(APLabel);
         battleScreen.add(APPanel);
         
         attackPanel = new JPanel();
@@ -88,7 +124,7 @@ public class BattleScreenGUI
         battleScreen.add(attackPanel);
         attackButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
-                
+            thePlayer.attackTarget(currentEnemy, thePlayer);
             });
         });
         
@@ -128,14 +164,12 @@ public class BattleScreenGUI
         defendPanel.add(statButton);
         battleScreen.add(defendPanel);
         */
+        if(currentEnemy.getMaxHp() <= 0)
+        {
+            BattleScreenGUI2(Player thePlayer);
+        }
         battleScreen.setVisible(true);
         
-        
-    }
-    
-    public static void main(String[] args) 
-    {
-        new BattleScreenGUI();
         
     }
     

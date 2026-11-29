@@ -32,7 +32,8 @@ public class HauntedHouseHill {
          thePlayer.attackTarget(currentEnemy, thePlayer);
          System.out.println(thePlayer.getAttack());
          
-         Player thePlayer2;
+         Player thePlayer2 = null;
+         
          new StartScreenGUI();
          
     }

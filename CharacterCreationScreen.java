@@ -16,7 +16,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
-public class CharacterCreationScreen 
+public class CharacterCreationScreen extends StartScreenGUI
 {
     JFrame charCreateScreen;
     JPanel selectClassPanel;
@@ -31,7 +31,7 @@ public class CharacterCreationScreen
     JButton detectiveButton;
     Font classFont = new Font("Arial", Font.BOLD,60);
     Font titleFont = new Font("Arial", Font.BOLD,90);
-    Player thePlayer2;
+   
     
     public CharacterCreationScreen()
     {
@@ -62,8 +62,8 @@ public class CharacterCreationScreen
         charCreateScreen.add(boxerPanel);
         boxerButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
-                thePlayer2 = createPlayer(2);
-                new TextBoxScreen();
+                Player thePlayer3 = createPlayer(3);
+                new TextBoxScreen(thePlayer3);
                 charCreateScreen.setVisible(false);
             });
         });
@@ -79,8 +79,8 @@ public class CharacterCreationScreen
         charCreateScreen.add(doctorPanel);
         doctorButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
-                thePlayer2 = createPlayer(2);
-                new TextBoxScreen();
+                Player thePlayer2 = createPlayer(2);
+                new TextBoxScreen(thePlayer2);
                 charCreateScreen.setVisible(false);
             });
         });
@@ -96,8 +96,8 @@ public class CharacterCreationScreen
         charCreateScreen.add(joblessPanel);
         joblessButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
-                thePlayer2 = createPlayer(1);
-                new TextBoxScreen();
+                Player thePlayer = createPlayer(1);
+                new TextBoxScreen(thePlayer);
                 charCreateScreen.setVisible(false);
             });
         });
@@ -113,8 +113,8 @@ public class CharacterCreationScreen
         charCreateScreen.add(detectivePanel);
         detectiveButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
-                thePlayer2 = createPlayer(4);
-                new TextBoxScreen();
+                Player thePlayer4 = createPlayer(4);
+                new TextBoxScreen(thePlayer4);
                 charCreateScreen.setVisible(false);
             });
         });
@@ -125,7 +125,7 @@ public class CharacterCreationScreen
     }
     public static void main(String[] args) 
     {
-        new CharacterCreationScreen();
+        
     }
     
 }
