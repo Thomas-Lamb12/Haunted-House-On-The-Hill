@@ -22,6 +22,10 @@ public class TextBoxScreen extends CharacterCreationScreen
     JTextArea textBox;
     Font buttonFont = new Font("Arial", Font.PLAIN, 30);
     JButton continueButton;
+    public TextBoxScreen()
+    {
+        
+    }
     
     public TextBoxScreen(Player thePlayer)
     {
@@ -73,7 +77,7 @@ public class TextBoxScreen extends CharacterCreationScreen
         textBoxScreen.add(continueButtonPanel);
         continueButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
-                new BattleScreenGUI(thePlayer);
+                new BattleScreenGUI(thePlayer1);
                 textBoxScreen.setVisible(false);
             });
         });

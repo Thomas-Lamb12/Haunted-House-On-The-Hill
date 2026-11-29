@@ -19,6 +19,7 @@ public class TextBoxScreen4 {
     JButton continueButton;
     public TextBoxScreen4()
     {
+        
         textBoxScreen = new JFrame();
         textBoxScreen.setSize(1400,900);
         textBoxScreen.setTitle("Haunted House On The Hill");

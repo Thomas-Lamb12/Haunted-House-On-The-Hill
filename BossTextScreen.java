@@ -17,7 +17,7 @@ public class BossTextScreen {
     JTextArea textBox;
     Font buttonFont = new Font("Arial", Font.PLAIN, 30);
     JButton continueButton;
-    public BossTextScreen()
+    public BossTextScreen(Player thePlayer)
     {
         textBoxScreen = new JFrame();
         textBoxScreen.setSize(1400,900);
@@ -59,7 +59,7 @@ public class BossTextScreen {
         continueButtonPanel.add(continueButton);
         textBoxScreen.add(continueButtonPanel);
         continueButton.addActionListener((ActionEvent e) -> {
-            new BattleScreenGUI();
+            new BattleScreenGUI(thePlayer);
             textBoxScreen.setVisible(false);
         });
 
