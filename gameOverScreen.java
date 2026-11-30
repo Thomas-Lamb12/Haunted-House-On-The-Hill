@@ -47,6 +47,10 @@ public class gameOverScreen
         keepGoingButton.setFont(buttonFont);
         keepGoingButtonPanel.add(keepGoingButton);
         gameOverScreen.add(keepGoingButtonPanel);
+        keepGoingButton.addActionListener((ActionEvent e) -> {
+            new StartScreenGUI();
+            gameOverScreen.dispose();
+        });
         
         quitButtonPanel = new JPanel();
         quitButtonPanel.setBounds(500,700,400,150);
@@ -64,8 +68,4 @@ public class gameOverScreen
         
  
         }
-    public static void main(String[] args) 
-    {
-        new gameOverScreen();
-    }
 }

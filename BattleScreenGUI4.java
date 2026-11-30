@@ -131,7 +131,7 @@ public class BattleScreenGUI4
         battleScreen.add(attackPanel);
         attackButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {     
-                thePlayer.attackTarget(currentEnemy);
+                thePlayer.attackTarget(currentEnemy,thePlayer);
                 currentEnemy.attackTarget(thePlayer);
                 HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
                 enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));

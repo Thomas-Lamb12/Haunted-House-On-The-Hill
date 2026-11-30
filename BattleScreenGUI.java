@@ -42,7 +42,7 @@ public class BattleScreenGUI
     public BattleScreenGUI(Player thePlayer)
     {
         
-      if(thePlayer.getKills() >= 3)
+      if(thePlayer.kills == 3)
       {
         battleScreen.dispose();
         new TextBoxScreen2(thePlayer);
@@ -133,14 +133,14 @@ public class BattleScreenGUI
         battleScreen.add(attackPanel);
         attackButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {     
-                thePlayer.attackTarget(currentEnemy);
+                thePlayer.attackTarget(currentEnemy, thePlayer);
                 currentEnemy.attackTarget(thePlayer);
                 HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
                 enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
-                if(currentEnemy.getCurrentHp() <= 0)
+                if(currentEnemy.currentHp <= 0)
                 {
-                    int killCounter = thePlayer.getKills() + 1;
-                    if(killCounter >= 3)
+                    int killCounter = thePlayer.kills;
+                    if(thePlayer.kills == 3)
                     {
                         new TextBoxScreen2(thePlayer);
                         battleScreen.dispose();

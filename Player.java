@@ -81,6 +81,12 @@ public class Player extends Entity {
     }
     
     // setters
+    public void setCurrentHp(int newHp){
+        this.currentHp = newHp;
+    }
+    public void setCurrentAp(int newAp){
+        this.currentAp = newAp;
+    }
     public void setCClass(String newC){
         this.cClass = newC;
     }
@@ -118,9 +124,9 @@ public class Player extends Entity {
         // gets the players current values, transforms them into doubles and applies lvl up bonus (rounded up)
         double mathMaxHp = this.maxHp + Math.ceil(this.getMaxHp() * .2);
         double mathAttack = this.attack + Math.ceil(this.getAttack() * .2);
-        double mathSpeed = this.attack + Math.ceil(this.getSpeed() * .2);
-        double mathDefence = this.attack + Math.ceil(this.getDefence() *.2);
-        double mathMaxAp = this.attack + Math.ceil(this.getMaxAp() * .2);
+        double mathSpeed = this.speed + Math.ceil(this.getSpeed() * .2);
+        double mathDefence = this.defence + Math.ceil(this.getDefence() *.2);
+        double mathMaxAp = this.maxAp + Math.ceil(this.getMaxAp() * .2);
         
         // typecasted stats to be given back to player
         int newMaxHp = (int)mathMaxHp;
@@ -135,6 +141,8 @@ public class Player extends Entity {
         this.setSpeed(newSpeed);
         this.setDefence(newDefence);
         this.setMaxAp(newMaxAp);
+        this.setCurrentHp(newMaxHp);
+        this.setCurrentAp(newMaxAp);
     }
     
     // method for giving the player their class, player ID is 0
@@ -169,8 +177,8 @@ public class Player extends Entity {
     //character classes (boxer, doctor, detective, jobless)
     // boxer: atk 12,hp 80, def 1, speed 20, ap 20 || skills: right-hook, perfect block
     // doctor: atk 6,hp 80, def 5, speed 12, ap 20 || skills: pop pill, poison
-    // jobless: atk 8, hp 100, def 3, speed 15, ap 30 || skills: fight or flight, borrowed help
-    // detective: atk 6, hp 120, def 1, speed 20, ap 50 || skills: fmj, prosecution
+    // jobless: atk 8, hp 100, def 3, speed 15, ap 30 || skills: fight or flight, ???
+    // detective: atk 6, hp 120, def 1, speed 20, ap 50 || skills: full metal jacket, prosecution
     
     // level up heal and stat inc (20%)
     
