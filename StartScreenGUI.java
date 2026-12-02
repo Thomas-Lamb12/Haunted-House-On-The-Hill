@@ -2,7 +2,7 @@ package hauntedhousehill;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
-public class StartScreenGUI 
+public class StartScreenGUI extends HauntedHouseHill
 {
     JFrame startScreen;
     JPanel titleNamePanel;
@@ -15,7 +15,7 @@ public class StartScreenGUI
     JButton quitButton;
     
         public StartScreenGUI()
-        {        
+        {
         startScreen = new JFrame();
         startScreen.setSize(1400,900);
         startScreen.setTitle("Haunted House On The Hill");
@@ -43,7 +43,8 @@ public class StartScreenGUI
         startButton.setFont(buttonFont);
         startButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
-                new BattleScreenGUI();
+                new CharacterCreationScreen();
+                startScreen.setVisible(false);
             });
         });
         startButtonPanel.add(startButton);
@@ -66,9 +67,5 @@ public class StartScreenGUI
  
         
         }
-    public static void main(String[] args) 
-    {
-        new StartScreenGUI();
-    }
     
 }

@@ -3,6 +3,7 @@ package hauntedhousehill;
 import static hauntedhousehill.Enemy.*;
 import static hauntedhousehill.Player.*;
 import static hauntedhousehill.Entity.*;
+import static hauntedhousehill.StartScreenGUI.*;
 import java.util.*;
 
 public class HauntedHouseHill {
@@ -18,7 +19,7 @@ public class HauntedHouseHill {
         Enemy currentEnemy;
         Enemy boss;
         
-        // BEINNING OF GAMEPLAY!! * ************************************************************
+        // BEGINNING OF GAMEPLAY!! * ************************************************************
         
         // code testing, works so far!
          thePlayer = createPlayer(1);
@@ -30,6 +31,11 @@ public class HauntedHouseHill {
          thePlayer.attackTarget(currentEnemy, thePlayer);
          thePlayer.attackTarget(currentEnemy, thePlayer);
          System.out.println(thePlayer.getAttack());
+         
+         Player thePlayer2 = null;
+         
+         new StartScreenGUI();
+         
     }
     
 }

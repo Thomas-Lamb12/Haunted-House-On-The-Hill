@@ -37,9 +37,9 @@ public class Enemy extends Entity {
         Enemy enemy;
         ArrayList<Enemy> enemiesT2 = new ArrayList<>();
         
-        enemiesT2.add(new Enemy("name", 4, 0, 0, 0, 0, 0));
-        enemiesT2.add(new Enemy("name", 5, 0, 0, 0, 0, 0));
-        enemiesT2.add(new Enemy("name", 6, 0, 0, 0, 0, 0));
+        enemiesT2.add(new Enemy("Melty Slime", 4, 15, 15, 15, 12, 2));
+        enemiesT2.add(new Enemy("Melty.. Goo-Man", 5, 15, 15, 15, 16, 2));
+        enemiesT2.add(new Enemy("Formed Goo-Man", 6, 20, 20, 20, 16, 4));
         
         int roll = (int)(Math.random()*3);
         enemy = enemiesT2.get(roll);
@@ -50,9 +50,9 @@ public class Enemy extends Entity {
         Enemy enemy;
         ArrayList<Enemy> enemiesT3 = new ArrayList<>();
         
-        enemiesT3.add(new Enemy("name", 7, 0, 0, 0, 0, 0));
-        enemiesT3.add(new Enemy("name", 8, 0, 0, 0, 0, 0));
-        enemiesT3.add(new Enemy("name", 9, 0, 0, 0, 0, 0));
+        enemiesT3.add(new Enemy("Fleshy Creature", 7, 20, 20, 20, 16, 4));
+        enemiesT3.add(new Enemy("Gaunt.. thing", 8, 20, 20, 20, 20, 4));
+        enemiesT3.add(new Enemy("Mass of Muscles", 9, 30, 30, 25, 20, 6));
         
         int roll = (int)(Math.random()*3);
         enemy = enemiesT3.get(roll);
@@ -63,9 +63,9 @@ public class Enemy extends Entity {
         Enemy enemy;
         ArrayList<Enemy> enemiesT4 = new ArrayList<>();
         
-        enemiesT4.add(new Enemy("name", 10, 0, 0, 0, 0, 0));
-        enemiesT4.add(new Enemy("name", 11, 0, 0, 0, 0, 0));
-        enemiesT4.add(new Enemy("name", 12, 0, 0, 0, 0, 0));
+        enemiesT4.add(new Enemy("A man? Woman?", 10, 30, 30, 25, 20, 6));
+        enemiesT4.add(new Enemy("Oddly.. familiar", 11, 30, 30, 25, 24, 6));
+        enemiesT4.add(new Enemy("It can't be.. it's..", 12, 40, 40, 30, 24, 8));
         
         int roll = (int)(Math.random()*3);
         enemy = enemiesT4.get(roll);
