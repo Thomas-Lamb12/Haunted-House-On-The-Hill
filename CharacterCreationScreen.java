@@ -54,6 +54,16 @@ public class CharacterCreationScreen
         boxerButton.setFont(classFont);
         boxerPanel.add(boxerButton);
         charCreateScreen.add(boxerPanel);
+<<<<<<< Updated upstream
+=======
+        boxerButton.addActionListener((ActionEvent e) -> {
+            SwingUtilities.invokeLater(() -> {
+                Player thePlayer3 = createPlayer(2);
+                new TextBoxScreen(thePlayer3);
+                charCreateScreen.dispose();
+            });
+        });
+>>>>>>> Stashed changes
         
         doctorPanel = new JPanel();
         doctorPanel.setBounds(75,650,800,200);
@@ -64,6 +74,16 @@ public class CharacterCreationScreen
         doctorButton.setFont(classFont);
         doctorPanel.add(doctorButton);
         charCreateScreen.add(doctorPanel);
+<<<<<<< Updated upstream
+=======
+        doctorButton.addActionListener((ActionEvent e) -> {
+            SwingUtilities.invokeLater(() -> {
+                Player thePlayer2 = createPlayer(3);
+                new TextBoxScreen(thePlayer2);
+                charCreateScreen.dispose();
+            });
+        });
+>>>>>>> Stashed changes
         
         joblessPanel = new JPanel();
         joblessPanel.setBounds(90,650,1400,200);
