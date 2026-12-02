@@ -154,7 +154,7 @@ public class bossBattleScreenGUI
         });
         
         skill1Panel = new JPanel();
-        skill1Panel.setBounds(90,650,700,200);
+        skill1Panel.setBounds(90,650,1200,200);
         skill1Panel.setBackground(Color.black);
         skill1Button = new JButton("Skill 1");
         skill1Button.setBackground(Color.black);
@@ -187,7 +187,7 @@ public class bossBattleScreenGUI
         });
         
         skill2Panel = new JPanel();
-        skill2Panel.setBounds(90,650,1300,200);
+        skill2Panel.setBounds(90,650,2100,200);
         skill2Panel.setBackground(Color.black);
         skill2Button = new JButton("Skill 2");
         skill2Button.setBackground(Color.black);

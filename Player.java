@@ -174,6 +174,39 @@ public class Player extends Entity {
         }
     }
     
+    //Boxer Skills
+    public void rightHook(Enemy target){
+
+    }
+    public void perfectBlock(Enemy target){
+        // heal function
+    }
+
+    //Doctor Skills
+    public void takeRemedy(){
+
+    }
+    public void scalpel(){
+
+    }
+
+    //Jobless Skills
+    public void thinkFast(){
+
+    }
+    // this one should be named ??? on skills
+    public void empowerEnemy(Enemy target){
+
+    }
+
+    //Detective Skills
+    public static void fmj(){
+
+    }
+    public void chase(){
+        this.speed += 2;
+    }
+    
     //character classes (boxer, doctor, detective, jobless)
     // boxer: atk 12,hp 80, def 1, speed 20, ap 20 || skills: right-hook, perfect block
     // doctor: atk 6,hp 80, def 5, speed 12, ap 20 || skills: pop pill, poison

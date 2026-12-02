@@ -156,6 +156,7 @@ public class BattleScreenGUI2
                     else
                     {
                         new BattleScreenGUI2(thePlayer);
+                        battleScreen.setVisible(false);
                     }
                 }
             });
