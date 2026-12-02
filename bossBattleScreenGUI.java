@@ -31,8 +31,10 @@ public class bossBattleScreenGUI
     Font buttonFont = new Font("Arial", Font.PLAIN,80);
     JPanel attackPanel;
     JButton attackButton;
-    JPanel skillPanel;
-    JButton skillButton;
+    JPanel skill1Panel;
+    JButton skill1Button;
+    JPanel skill2Panel;
+    JButton skill2Button;
     JPanel statPanel;
     JButton statButton;
     
@@ -151,17 +153,67 @@ public class bossBattleScreenGUI
             });
         });
         
-        skillPanel = new JPanel();
-        skillPanel.setBounds(90,650,2100,200);
-        skillPanel.setBackground(Color.black);
-        skillButton = new JButton("Skills");
-        skillButton.setBackground(Color.black);
-        skillButton.setForeground(Color.white);
-        skillButton.setFont(buttonFont);
-        skillPanel.add(skillButton);
-        battleScreen.add(skillPanel);
-        skillButton.addActionListener((ActionEvent e) -> {
+        skill1Panel = new JPanel();
+        skill1Panel.setBounds(90,650,700,200);
+        skill1Panel.setBackground(Color.black);
+        skill1Button = new JButton("Skill 1");
+        skill1Button.setBackground(Color.black);
+        skill1Button.setForeground(Color.white);
+        skill1Button.setFont(buttonFont);
+        skill1Panel.add(skill1Button);
+        battleScreen.add(skill1Panel);
+        skill1Button.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
+                thePlayer.attackTarget(currentEnemy, thePlayer);
+                currentEnemy.attackTarget(thePlayer);
+                HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
+                enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
+                if(currentEnemy.getCurrentHp() <= 0)
+                {
+                   if(thePlayer.getKills() == 12)
+                    {
+                        new GameFinishScreen();
+                        battleScreen.setVisible(false);
+                    }
+                    else
+                    {
+                        new gameOverScreen();
+                        battleScreen.setVisible(false);
+                    }
+                }
+                
+                
+            });
+        });
+        
+        skill2Panel = new JPanel();
+        skill2Panel.setBounds(90,650,1300,200);
+        skill2Panel.setBackground(Color.black);
+        skill2Button = new JButton("Skill 2");
+        skill2Button.setBackground(Color.black);
+        skill2Button.setForeground(Color.white);
+        skill2Button.setFont(buttonFont);
+        skill2Panel.add(skill2Button);
+        battleScreen.add(skill2Panel);
+        skill2Button.addActionListener((ActionEvent e) -> {
+            SwingUtilities.invokeLater(() -> {
+                thePlayer.attackTarget(currentEnemy, thePlayer);
+                currentEnemy.attackTarget(thePlayer);
+                HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
+                enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
+                if(currentEnemy.getCurrentHp() <= 0)
+                {
+                   if(thePlayer.getKills() == 12)
+                    {
+                        new GameFinishScreen();
+                        battleScreen.setVisible(false);
+                    }
+                    else
+                    {
+                        new gameOverScreen();
+                        battleScreen.setVisible(false);
+                    }
+                }
                 
                 
             });
