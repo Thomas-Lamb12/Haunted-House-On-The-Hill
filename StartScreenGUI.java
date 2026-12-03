@@ -43,7 +43,8 @@ public class StartScreenGUI
         startButton.setFont(buttonFont);
         startButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
-                new BattleScreenGUI();
+                new CharacterCreationScreen();
+                startScreen.dispose();
             });
         });
         startButtonPanel.add(startButton);
@@ -59,7 +60,7 @@ public class StartScreenGUI
         quitButton.setFont(buttonFont);
         quitButtonPanel.add(quitButton);
         startScreen.add(quitButtonPanel);
-        startScreen.setVisible(true);
+        GameLayout.show(startScreen);
         quitButton.addActionListener((ActionEvent e) -> {
             System.exit(0);
         });
@@ -68,7 +69,7 @@ public class StartScreenGUI
         }
     public static void main(String[] args) 
     {
-        new StartScreenGUI();
+        SwingUtilities.invokeLater(StartScreenGUI::new);
     }
     
 }

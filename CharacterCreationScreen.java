@@ -1,7 +1,11 @@
 package hauntedhousehill;
+import static hauntedhousehill.Enemy.*;
+import static hauntedhousehill.Player.*;
+import static hauntedhousehill.Entity.*;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.event.ActionEvent;
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -10,8 +14,9 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 
-public class CharacterCreationScreen 
+public class CharacterCreationScreen
 {
     JFrame charCreateScreen;
     JPanel selectClassPanel;
@@ -26,6 +31,7 @@ public class CharacterCreationScreen
     JButton detectiveButton;
     Font classFont = new Font("Arial", Font.BOLD,60);
     Font titleFont = new Font("Arial", Font.BOLD,90);
+
     
     public CharacterCreationScreen()
     {
@@ -54,8 +60,6 @@ public class CharacterCreationScreen
         boxerButton.setFont(classFont);
         boxerPanel.add(boxerButton);
         charCreateScreen.add(boxerPanel);
-<<<<<<< Updated upstream
-=======
         boxerButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
                 Player thePlayer3 = createPlayer(2);
@@ -63,7 +67,6 @@ public class CharacterCreationScreen
                 charCreateScreen.dispose();
             });
         });
->>>>>>> Stashed changes
         
         doctorPanel = new JPanel();
         doctorPanel.setBounds(75,650,800,200);
@@ -74,8 +77,6 @@ public class CharacterCreationScreen
         doctorButton.setFont(classFont);
         doctorPanel.add(doctorButton);
         charCreateScreen.add(doctorPanel);
-<<<<<<< Updated upstream
-=======
         doctorButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
                 Player thePlayer2 = createPlayer(3);
@@ -83,7 +84,6 @@ public class CharacterCreationScreen
                 charCreateScreen.dispose();
             });
         });
->>>>>>> Stashed changes
         
         joblessPanel = new JPanel();
         joblessPanel.setBounds(90,650,1400,200);
@@ -94,6 +94,13 @@ public class CharacterCreationScreen
         joblessButton.setFont(classFont);
         joblessPanel.add(joblessButton);
         charCreateScreen.add(joblessPanel);
+        joblessButton.addActionListener((ActionEvent e) -> {
+            SwingUtilities.invokeLater(() -> {
+                Player thePlayer = createPlayer(1);
+                new TextBoxScreen(thePlayer);
+                charCreateScreen.dispose();
+            });
+        });
         
         detectivePanel = new JPanel();
         detectivePanel.setBounds(90,650,2100,200);
@@ -104,14 +111,19 @@ public class CharacterCreationScreen
         detectiveButton.setFont(classFont);
         detectivePanel.add(detectiveButton);
         charCreateScreen.add(detectivePanel);
+        detectiveButton.addActionListener((ActionEvent e) -> {
+            SwingUtilities.invokeLater(() -> {
+                Player thePlayer4 = createPlayer(4);
+                new TextBoxScreen(thePlayer4);
+                charCreateScreen.dispose();
+            });
+        });
       
       
         
-         charCreateScreen.setVisible(true);
+         GameLayout.show(charCreateScreen);
     }
-    public static void main(String[] args) 
-    {
-        new CharacterCreationScreen();
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(CharacterCreationScreen::new);
     }
-    
 }
