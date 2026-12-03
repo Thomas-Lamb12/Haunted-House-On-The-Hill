@@ -59,7 +59,8 @@ public class GameFlowTest {
         try {
             String[][] choices = {{"Jobless","think Fast","Underdog"},{"Boxer","Right Hook","Block"},{"Doctor","Medicine","Scalpel"},{"Detective","Gun","chase"}};
             for (String[] choice : choices) {
-                edt(StartScreenGUI::new);
+                HauntedHouseHill.main(new String[0]);
+                edt(() -> {});
                 layout(); click("Start"); layout(); click(choice[0]); layout(); click("Continue..."); layout();
                 edt(() -> { button("Attack"); button(choice[1]); button(choice[2]); });
                 click(choice[1]);
