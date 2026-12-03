@@ -62,7 +62,7 @@ public class CharacterCreationScreen
         charCreateScreen.add(boxerPanel);
         boxerButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
-                Player thePlayer3 = createPlayer(3);
+                Player thePlayer3 = createPlayer(2);
                 new TextBoxScreen(thePlayer3);
                 charCreateScreen.dispose();
             });
@@ -79,7 +79,7 @@ public class CharacterCreationScreen
         charCreateScreen.add(doctorPanel);
         doctorButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
-                Player thePlayer2 = createPlayer(2);
+                Player thePlayer2 = createPlayer(3);
                 new TextBoxScreen(thePlayer2);
                 charCreateScreen.dispose();
             });

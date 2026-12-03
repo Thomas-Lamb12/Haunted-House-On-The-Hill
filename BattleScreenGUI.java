@@ -156,10 +156,12 @@ public class BattleScreenGUI
             });
         });
         
-        skill1Panel = new JPanel();
+        if(thePlayer.getCharacterClass().equals("Jobless"))
+        {
+            skill1Panel = new JPanel();
         skill1Panel.setBounds(90,650,1200,200);
         skill1Panel.setBackground(Color.black);
-        skill1Button = new JButton("Skill 1");
+            skill1Button = new JButton("think Fast");
         skill1Button.setBackground(Color.black);
         skill1Button.setForeground(Color.white);
         skill1Button.setFont(buttonFont);
@@ -167,10 +169,13 @@ public class BattleScreenGUI
         battleScreen.add(skill1Panel);
         skill1Button.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
-                thePlayer.attackTarget(currentEnemy, thePlayer);
+                thePlayer.thinkFast();
+                enemyPanel.setBackground(Color.blue);
+                enemyPanel.setBackground(Color.pink);
                 currentEnemy.attackTarget(thePlayer);
                 HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
                 enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
+                APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
                 if(currentEnemy.currentHp <= 0)
                 {
                     int killCounter = thePlayer.kills;
@@ -187,11 +192,124 @@ public class BattleScreenGUI
                 }
             });
         });
+        }
         
+        else if(thePlayer.getCharacterClass().equals("Boxer"))
+        {
+            skill1Panel = new JPanel();
+        skill1Panel.setBounds(90,650,1200,200);
+        skill1Panel.setBackground(Color.black);
+             skill1Button = new JButton("Right Hook");
+        skill1Button.setBackground(Color.black);
+        skill1Button.setForeground(Color.white);
+        skill1Button.setFont(buttonFont);
+        skill1Panel.add(skill1Button);
+        battleScreen.add(skill1Panel);
+        skill1Button.addActionListener((ActionEvent e) -> {
+            SwingUtilities.invokeLater(() -> {
+                thePlayer.rightHook(currentEnemy, thePlayer);
+                currentEnemy.attackTarget(thePlayer);
+                HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
+                enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
+                APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
+                if(currentEnemy.currentHp <= 0)
+                {
+                    int killCounter = thePlayer.kills;
+                    if(thePlayer.kills == 3)
+                    {
+                        new TextBoxScreen2(thePlayer);
+                        battleScreen.dispose();
+                    }
+                    else
+                    {
+                        new BattleScreenGUI(thePlayer);
+                        battleScreen.dispose();
+                    }
+                }
+            });
+        });
+        }
+        
+        else if(thePlayer.getCharacterClass().equals("Doctor"))
+        {
+            skill1Panel = new JPanel();
+        skill1Panel.setBounds(90,650,1200,200);
+        skill1Panel.setBackground(Color.black);
+             skill1Button = new JButton("Medicine");
+        skill1Button.setBackground(Color.black);
+        skill1Button.setForeground(Color.white);
+        skill1Button.setFont(buttonFont);
+        skill1Panel.add(skill1Button);
+        battleScreen.add(skill1Panel);
+        skill1Button.addActionListener((ActionEvent e) -> {
+            SwingUtilities.invokeLater(() -> {
+                thePlayer.takeRemedy();
+                enemyPanel.setBackground(Color.green);
+                enemyPanel.setBackground(Color.pink);
+                currentEnemy.attackTarget(thePlayer);
+                HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
+                enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
+                APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
+                if(currentEnemy.currentHp <= 0)
+                {
+                    int killCounter = thePlayer.kills;
+                    if(thePlayer.kills == 3)
+                    {
+                        new TextBoxScreen2(thePlayer);
+                        battleScreen.dispose();
+                    }
+                    else
+                    {
+                        new BattleScreenGUI(thePlayer);
+                        battleScreen.dispose();
+                    }
+                }
+            });
+        });
+        }
+        
+        else if(thePlayer.getCharacterClass().equals("Detective"))
+        {
+            skill1Panel = new JPanel();
+        skill1Panel.setBounds(90,650,1200,200);
+        skill1Panel.setBackground(Color.black);
+             skill1Button = new JButton("Gun");
+        skill1Button.setBackground(Color.black);
+        skill1Button.setForeground(Color.white);
+        skill1Button.setFont(buttonFont);
+        skill1Panel.add(skill1Button);
+        battleScreen.add(skill1Panel);
+        skill1Button.addActionListener((ActionEvent e) -> {
+            SwingUtilities.invokeLater(() -> {
+                thePlayer.fullMetalJacket(currentEnemy, thePlayer);
+                currentEnemy.attackTarget(thePlayer);
+                HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
+                enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
+                APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
+                if(currentEnemy.currentHp <= 0)
+                {
+                    int killCounter = thePlayer.kills;
+                    if(thePlayer.kills == 3)
+                    {
+                        new TextBoxScreen2(thePlayer);
+                        battleScreen.dispose();
+                    }
+                    else
+                    {
+                        new BattleScreenGUI(thePlayer);
+                        battleScreen.dispose();
+                    }
+                }
+            });
+        });
+        }
+        
+        if(thePlayer.getCharacterClass().equals("Jobless"))
+        {
         skill2Panel = new JPanel();
         skill2Panel.setBounds(90,650,2100,200);
         skill2Panel.setBackground(Color.black);
-        skill2Button = new JButton("Skill 2");
+        skill2Button = new JButton("Underdog");
         skill2Button.setBackground(Color.black);
         skill2Button.setForeground(Color.white);
         skill2Button.setFont(buttonFont);
@@ -199,10 +317,13 @@ public class BattleScreenGUI
         battleScreen.add(skill2Panel);
         skill2Button.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
-                thePlayer.attackTarget(currentEnemy, thePlayer);
+                thePlayer.underDog(currentEnemy);
+                enemyPanel.setBackground(Color.blue);
+                enemyPanel.setBackground(Color.pink);
                 currentEnemy.attackTarget(thePlayer);
                 HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
                 enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
+                APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
                 if(currentEnemy.currentHp <= 0)
                 {
                     int killCounter = thePlayer.kills;
@@ -220,6 +341,121 @@ public class BattleScreenGUI
 
             });
         });
+        }
+        else if(thePlayer.getCharacterClass().equals("Boxer"))
+        {
+        skill2Panel = new JPanel();
+        skill2Panel.setBounds(90,650,2100,200);
+        skill2Panel.setBackground(Color.black);
+        skill2Button = new JButton("Block");
+        skill2Button.setBackground(Color.black);
+        skill2Button.setForeground(Color.white);
+        skill2Button.setFont(buttonFont);
+        skill2Panel.add(skill2Button);
+        battleScreen.add(skill2Panel);
+        skill2Button.addActionListener((ActionEvent e) -> {
+            SwingUtilities.invokeLater(() -> {
+                thePlayer.perfectBlock(currentEnemy);
+                enemyPanel.setBackground(Color.blue);
+                enemyPanel.setBackground(Color.pink);
+                currentEnemy.attackTarget(thePlayer);
+                HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
+                enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
+                APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
+                if(currentEnemy.currentHp <= 0)
+                {
+                    int killCounter = thePlayer.kills;
+                    if(thePlayer.kills == 3)
+                    {
+                        new TextBoxScreen2(thePlayer);
+                        battleScreen.dispose();
+                    }
+                    else
+                    {
+                        new BattleScreenGUI(thePlayer);
+                        battleScreen.dispose();
+                    }
+                }
+
+            });
+        });
+        }
+        
+        else if(thePlayer.getCharacterClass().equals("Doctor"))
+        {
+        skill2Panel = new JPanel();
+        skill2Panel.setBounds(90,650,2100,200);
+        skill2Panel.setBackground(Color.black);
+        skill2Button = new JButton("Scalpel");
+        skill2Button.setBackground(Color.black);
+        skill2Button.setForeground(Color.white);
+        skill2Button.setFont(buttonFont);
+        skill2Panel.add(skill2Button);
+        battleScreen.add(skill2Panel);
+        skill2Button.addActionListener((ActionEvent e) -> {
+            SwingUtilities.invokeLater(() -> {
+                thePlayer.scalpel(currentEnemy, thePlayer);
+                currentEnemy.attackTarget(thePlayer);
+                HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
+                enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
+                APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
+                if(currentEnemy.currentHp <= 0)
+                {
+                    int killCounter = thePlayer.kills;
+                    if(thePlayer.kills == 3)
+                    {
+                        new TextBoxScreen2(thePlayer);
+                        battleScreen.dispose();
+                    }
+                    else
+                    {
+                        new BattleScreenGUI(thePlayer);
+                        battleScreen.dispose();
+                    }
+                }
+
+            });
+        });
+        }
+        
+        else if(thePlayer.getCharacterClass().equals("Detective"))
+        {
+        skill2Panel = new JPanel();
+        skill2Panel.setBounds(90,650,2100,200);
+        skill2Panel.setBackground(Color.black);
+        skill2Button = new JButton("chase");
+        skill2Button.setBackground(Color.black);
+        skill2Button.setForeground(Color.white);
+        skill2Button.setFont(buttonFont);
+        skill2Panel.add(skill2Button);
+        battleScreen.add(skill2Panel);
+        skill2Button.addActionListener((ActionEvent e) -> {
+            SwingUtilities.invokeLater(() -> {
+                thePlayer.chase(currentEnemy);
+                enemyPanel.setBackground(Color.red);
+                enemyPanel.setBackground(Color.pink);
+                currentEnemy.attackTarget(thePlayer);
+                HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
+                enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
+                APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
+                if(currentEnemy.currentHp <= 0)
+                {
+                    int killCounter = thePlayer.kills;
+                    if(thePlayer.kills == 3)
+                    {
+                        new TextBoxScreen2(thePlayer);
+                        battleScreen.dispose();
+                    }
+                    else
+                    {
+                        new BattleScreenGUI(thePlayer);
+                        battleScreen.dispose();
+                    }
+                }
+
+            });
+        });
+        }
         
         /*skillPanel = new JPanel();
         skillPanel.setBounds(90,650,2100,200);

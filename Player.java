@@ -174,37 +174,144 @@ public class Player extends Entity {
         }
     }
     
-    //Boxer Skills
-    public void rightHook(Enemy target){
-
+    public boolean checkAp(){
+        if (this.currentAp < 5){
+            return true;
+        }
+        else {
+            return false;
+        }
     }
+    
+    //Boxer Skills
+    //thePlayer.rightHook(currentEnemy, thePlayer);
+    public void rightHook(Enemy target, Player thePlayer){
+        if (checkAp()){
+            return;
+        }
+        this.currentAp -= 5;
+        double attackPowerDbl = this.attack + (this.attack * .5);
+        int accuracyDeviation;
+        int attackPower = (int)(attackPowerDbl);
+        
+        if (target.speed - this.speed < 0){
+            accuracyDeviation = 25;
+        }
+        else{
+            accuracyDeviation = (target.speed - this.speed) + 25;
+        }
+        int accRoll = (int)((Math.random() * (100)) + (1));
+        if (accRoll <= accuracyDeviation){
+            return;
+        }
+        target.takeDamage(attackPower, thePlayer);
+    }
+    
+    // thePlayer.perfectBlock(currentEnemy);
     public void perfectBlock(Enemy target){
-        // heal function
+        if (checkAp()){
+            return;
+        }
+        this.currentAp -= 5;
+        int blockAmount = target.attack;
+        
+        this.heal(blockAmount);
+        this.attack += 1;
+        target.defence -= 5;
     }
 
     //Doctor Skills
+    // thePlayer.takeRemedy();
     public void takeRemedy(){
-
+        if (checkAp()){
+            return;
+        }
+        this.currentAp -= 5;
+        int amount = (int)this.maxHp/2;
+        this.heal(amount);
+        this.defence += 1;
     }
-    public void scalpel(){
-
+    
+    // thePlayer.scalpel(currentEnemy, thePlayer);
+    public void scalpel(Enemy target, Player thePlayer){
+        if (checkAp()){
+            return;
+        }
+        this.currentAp -= 5;
+        double attackPowerDbl = this.attack + (this.attack * .25);
+        int accuracyBonus;
+        int attackPower = (int)attackPowerDbl;
+        
+        if (target.speed - this.speed < 0){
+            accuracyBonus = (this.speed = target.speed) + 25;
+        }
+        else{
+            accuracyBonus = 25 - (target.speed);
+        }
+        int accRoll = (int)((Math.random() * (100)) + (1 + accuracyBonus));
+        target.takeDamage(attackPower, thePlayer);
     }
 
     //Jobless Skills
+    //thePlayer.underDog();
     public void thinkFast(){
-
+        if (checkAp()){
+            return;
+        }
+        this.currentAp -= 15;
+        
+        this.attack += 2;
+        this.speed += 2;
+        this.defence += 2;
+        this.maxHp += 4;
     }
-    // this one should be named ??? on skills
-    public void empowerEnemy(Enemy target){
-
+    //thePlayer.underDog(currentEnemy);
+    public void underDog(Enemy target){
+        this.currentAp += 15;
+        
+        target.attack += 2;
+        target.speed += 2;
+        target.defence += 2;
+        target.maxHp += 4;
     }
 
     //Detective Skills
-    public static void fmj(){
-
+    //thePlayer.fmj(currentEnemy, thePlayer);
+    public void fullMetalJacket(Enemy target, Player thePlayer){
+        if (checkAp()){
+            return;
+        }
+        
+        this.currentAp -= 5;
+        double attackPowerDbl = this.attack + (this.attack * .25);
+        int accuracyDeviation;
+        int accuracyBonus;
+        int attackPower = (int)attackPowerDbl;
+        
+        if (target.speed - this.speed < 0){
+            accuracyDeviation = 10;
+            accuracyBonus = Math.abs(target.speed - this.speed);
+        }
+        else{
+            accuracyDeviation = (target.speed - this.speed) + 10;
+            accuracyBonus = 0;
+        }
+        int accRoll = (int)((Math.random() * (100)) + (1 + accuracyBonus));
+        if (accRoll <= accuracyDeviation){
+            return;
+        }
+        target.takeDamage(attackPower, thePlayer);
+        
+        
     }
-    public void chase(){
+    // thePlayer.chase(currentEnemy);
+    public void chase(Enemy target){
+        if (checkAp()){
+            return;
+        }
+        this.currentAp -= 5;
         this.speed += 2;
+        target.speed -= 5;
     }
     
     //character classes (boxer, doctor, detective, jobless)
