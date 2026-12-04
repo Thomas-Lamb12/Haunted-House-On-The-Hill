@@ -37,29 +37,6 @@ public class Player extends Entity {
         this.exp = 0;
     }
 
-    public boolean spendAp(int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException(
-                    "AP cost cannot be negative.");
-        }
-
-        if (currentAp < amount) {
-            return false;
-        }
-
-        currentAp -= amount;
-        return true;
-    }
-
-    public void restoreAp(int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException(
-                    "AP restoration cannot be negative.");
-        }
-
-        currentAp = Math.min(maxAp, currentAp + amount);
-    }
-
     // getters
     public String getCharacterClass() {
         return cClass;
