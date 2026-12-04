@@ -25,7 +25,7 @@ public class GameFinishScreen {
         textBoxScreen.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         textBoxScreen.getContentPane().setBackground(Color.black);
         textBoxScreen.setLayout(null);
-
+        
         textBoxPanel = new JPanel(new BorderLayout());
         textBoxPanel.setBounds(300,200,800,500);
         textBoxPanel.setBackground(Color.black);
@@ -40,7 +40,7 @@ public class GameFinishScreen {
         JScrollPane textScroll = new JScrollPane(textBox);
         textBoxPanel.add(textScroll, BorderLayout.CENTER);
         textBoxScreen.add(textBoxPanel);
-
+        
         continueButtonPanel = new JPanel();
         continueButtonPanel.setBounds(500,700,400,150);
         continueButtonPanel.setBackground(Color.black);
@@ -54,8 +54,8 @@ public class GameFinishScreen {
             System.exit(0);
         });
 
-
-        GameLayout.show(textBoxScreen);
+        
+        textBoxScreen.setVisible(true);
     }
-
+    
 }

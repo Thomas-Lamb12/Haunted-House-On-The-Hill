@@ -60,11 +60,11 @@ public class TextBoxScreen3 {
         textBoxScreen.add(continueButtonPanel);
         continueButton.addActionListener((ActionEvent e) -> {
            new BattleScreenGUI3(thePlayer);
-           textBoxScreen.dispose();
+           textBoxScreen.setVisible(false);
         });
 
         
-        GameLayout.show(textBoxScreen);
+        textBoxScreen.setVisible(true);
     }
     
 }

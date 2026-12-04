@@ -14,7 +14,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
-public class TextBoxScreen
+public class TextBoxScreen 
 {   
     JFrame textBoxScreen;
     JPanel textBoxPanel;
@@ -24,9 +24,9 @@ public class TextBoxScreen
     JButton continueButton;
     public TextBoxScreen()
     {
-
+        
     }
-
+    
     public TextBoxScreen(Player thePlayer)
     {
         Player thePlayer1 = thePlayer;
@@ -52,7 +52,7 @@ public class TextBoxScreen
             +"   As you enter the house you realize all the lights are off (I guess no ones home hopefully they have a phone you could borrow to let someone know your okay). "
         + "As you search for a light source you happen across a small candle, good thing there are a couple of matches in your pocket (wonder how those got there). "
         + "At least you have some source of light. "
-        + "You decide to proceed further into the house."
+        + "You decide to proceed further into the house." 
         + "     You open the first door you come across. "
         + "Inside you spot a dining room and what is that on the floor as you approach closer you see it start too move into view. "
         + "It seems to be a gelatinous ooze but why’s it moving and why is moving towards you. You should hurry and take care of it. "
@@ -78,11 +78,11 @@ public class TextBoxScreen
         continueButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
                 new BattleScreenGUI(thePlayer1);
-                textBoxScreen.dispose();
+                textBoxScreen.setVisible(false);
             });
         });
 
         
-        GameLayout.show(textBoxScreen);
+        textBoxScreen.setVisible(true);
     }
 }

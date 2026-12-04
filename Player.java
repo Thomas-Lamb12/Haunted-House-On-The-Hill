@@ -11,10 +11,11 @@ public class Player extends Entity {
     protected int level;
     protected int exp;
     protected int kills;
-
+    
     public Player(
             String cClass,
             String name,
+            int kills,
             int id,
             int maxHp,
             int currentHp,
@@ -29,33 +30,11 @@ public class Player extends Entity {
         super(name,id,maxHp,currentHp,attack,speed,defence);
 
         this.cClass = cClass;
+        this.kills = kills;
         this.maxAp = maxAp;
         this.currentAp = maxAp;
         this.level = level;
         this.exp = 0;
-    }
-
-    public boolean spendAp(int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException(
-                    "AP cost cannot be negative.");
-        }
-
-        if (currentAp < amount) {
-            return false;
-        }
-
-        currentAp -= amount;
-        return true;
-    }
-
-    public void restoreAp(int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException(
-                    "AP restoration cannot be negative.");
-        }
-
-        currentAp = Math.min(maxAp, currentAp + amount);
     }
 
     // getters
@@ -147,27 +126,27 @@ public class Player extends Entity {
     public static Player createPlayer(int classChoice){
         if (classChoice == 1){
             Player thePlayer = new Player(
-            "Jobless", "empty", 0, 100, 100, 8, 15, 3, 1, 0, 30, 30);
+            "Jobless", "empty", 0, 0, 100, 100, 8, 15, 3, 1, 0, 30, 30);
             return thePlayer;
         }
         if (classChoice == 2){
             Player thePlayer = new Player(
-            "Boxer", "empty", 0, 80, 80, 12, 20, 1, 1, 0, 20, 20);
+            "Boxer", "empty", 0, 0, 80, 80, 12, 20, 1, 1, 0, 20, 20);
             return thePlayer;
         }
         if (classChoice == 3){
             Player thePlayer = new Player(
-            "Doctor", "empty", 0, 80, 80, 6, 12, 5, 1, 0, 20, 20);
+            "Doctor", "empty", 0, 0, 80, 80, 6, 12, 5, 1, 0, 20, 20);
             return thePlayer;
         }
         if (classChoice == 4){
             Player thePlayer = new Player(
-            "Detective", "empty", 0, 120, 120, 6, 20, 1, 1, 0, 50, 50);
+            "Detective", "empty", 0, 0, 120, 120, 6, 20, 1, 1, 0, 50, 50);
             return thePlayer;
         }
         else{
             Player thePlayer = new Player(
-            "FIXME", "FIXME", 0, 1000, 1000, 800, 150, 300, 1, 0, 300, 300);
+            "FIXME", "FIXME", 0, 0, 1000, 1000, 800, 150, 300, 1, 0, 300, 300);
             return thePlayer;
         }
     }
@@ -184,9 +163,10 @@ public class Player extends Entity {
     //Boxer Skills
     //thePlayer.rightHook(currentEnemy, thePlayer);
     public void rightHook(Enemy target, Player thePlayer){
-        if (!spendAp(5)) {
+        if (checkAp()){
             return;
         }
+        this.currentAp -= 5;
         double attackPowerDbl = this.attack + (this.attack * .5);
         int accuracyDeviation;
         int attackPower = (int)(attackPowerDbl);
@@ -206,9 +186,10 @@ public class Player extends Entity {
     
     // thePlayer.perfectBlock(currentEnemy);
     public void perfectBlock(Enemy target){
-        if (!spendAp(5)) {
+        if (checkAp()){
             return;
         }
+        this.currentAp -= 5;
         int blockAmount = target.attack;
         
         this.heal(blockAmount);
@@ -219,9 +200,10 @@ public class Player extends Entity {
     //Doctor Skills
     // thePlayer.takeRemedy();
     public void takeRemedy(){
-        if (!spendAp(5)) {
+        if (checkAp()){
             return;
         }
+        this.currentAp -= 5;
         int amount = (int)this.maxHp/2;
         this.heal(amount);
         this.defence += 1;
@@ -229,9 +211,10 @@ public class Player extends Entity {
     
     // thePlayer.scalpel(currentEnemy, thePlayer);
     public void scalpel(Enemy target, Player thePlayer){
-        if (!spendAp(5)) {
+        if (checkAp()){
             return;
         }
+        this.currentAp -= 5;
         double attackPowerDbl = this.attack + (this.attack * .25);
         int accuracyBonus;
         int attackPower = (int)attackPowerDbl;
@@ -249,9 +232,10 @@ public class Player extends Entity {
     //Jobless Skills
     //thePlayer.underDog();
     public void thinkFast(){
-        if (!spendAp(15)) {
+        if (checkAp()){
             return;
         }
+        this.currentAp -= 15;
         
         this.attack += 2;
         this.speed += 2;
@@ -260,7 +244,7 @@ public class Player extends Entity {
     }
     //thePlayer.underDog(currentEnemy);
     public void underDog(Enemy target){
-        restoreAp(15);
+        this.currentAp += 15;
         
         target.attack += 2;
         target.speed += 2;
@@ -271,9 +255,11 @@ public class Player extends Entity {
     //Detective Skills
     //thePlayer.fmj(currentEnemy, thePlayer);
     public void fullMetalJacket(Enemy target, Player thePlayer){
-        if (!spendAp(5)) {
+        if (checkAp()){
             return;
         }
+        
+        this.currentAp -= 5;
         double attackPowerDbl = this.attack + (this.attack * .25);
         int accuracyDeviation;
         int accuracyBonus;
@@ -297,9 +283,10 @@ public class Player extends Entity {
     }
     // thePlayer.chase(currentEnemy);
     public void chase(Enemy target){
-        if (!spendAp(5)) {
+        if (checkAp()){
             return;
         }
+        this.currentAp -= 5;
         this.speed += 2;
         target.speed -= 5;
     }

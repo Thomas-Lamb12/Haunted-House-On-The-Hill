@@ -61,11 +61,11 @@ public class TextBoxScreen2
         textBoxScreen.add(continueButtonPanel);
         continueButton.addActionListener((ActionEvent e) -> {
             new BattleScreenGUI2(thePlayer);
-            textBoxScreen.dispose();
+            textBoxScreen.setVisible(false);
         });
 
         
-        GameLayout.show(textBoxScreen);
+        textBoxScreen.setVisible(true);
     }
 
     

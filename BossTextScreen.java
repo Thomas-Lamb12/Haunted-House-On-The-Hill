@@ -25,7 +25,7 @@ public class BossTextScreen {
         textBoxScreen.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         textBoxScreen.getContentPane().setBackground(Color.black);
         textBoxScreen.setLayout(null);
-
+        
         textBoxPanel = new JPanel(new BorderLayout());
         textBoxPanel.setBounds(300,200,800,500);
         textBoxPanel.setBackground(Color.black);
@@ -48,7 +48,7 @@ public class BossTextScreen {
         JScrollPane textScroll = new JScrollPane(textBox);
         textBoxPanel.add(textScroll, BorderLayout.CENTER);
         textBoxScreen.add(textBoxPanel);
-
+        
         continueButtonPanel = new JPanel();
         continueButtonPanel.setBounds(500,700,400,150);
         continueButtonPanel.setBackground(Color.black);
@@ -60,11 +60,11 @@ public class BossTextScreen {
         textBoxScreen.add(continueButtonPanel);
         continueButton.addActionListener((ActionEvent e) -> {
             new bossBattleScreenGUI(thePlayer);
-            textBoxScreen.dispose();
+            textBoxScreen.setVisible(false);
         });
 
-
-        GameLayout.show(textBoxScreen);
+        
+        textBoxScreen.setVisible(true);
     }
-
+    
 }

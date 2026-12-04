@@ -158,5 +158,21 @@ public class Entity {
             this.currentHp = this.maxHp;
         }
     }
-
+    
+    /*  if (thePlayer.level == 1){
+            Enemy.pullEnemyT1();
+            }
+            if (thePlayer.level == 2){
+            Enemy.pullEnemyT2();
+            }
+            if (thePlayer.level == 3){
+            Enemy.pullEnemyT3();
+            }
+            if (thePlayer.level == 4){
+            Enemy.pullEnemyT4();
+            }
+            else{
+                Enemy.createBoss(thePlayer);
+            }
+            */
 }

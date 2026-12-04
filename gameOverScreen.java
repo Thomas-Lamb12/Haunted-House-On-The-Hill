@@ -64,7 +64,7 @@ public class gameOverScreen
         quitButton.addActionListener((ActionEvent e) -> {
             System.exit(0);
         });
-        GameLayout.show(gameOverScreen);
+        gameOverScreen.setVisible(true);
         
  
         }

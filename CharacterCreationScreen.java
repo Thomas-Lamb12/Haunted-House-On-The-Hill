@@ -31,7 +31,7 @@ public class CharacterCreationScreen
     JButton detectiveButton;
     Font classFont = new Font("Arial", Font.BOLD,60);
     Font titleFont = new Font("Arial", Font.BOLD,90);
-
+   
     
     public CharacterCreationScreen()
     {
@@ -121,9 +121,15 @@ public class CharacterCreationScreen
       
       
         
-         GameLayout.show(charCreateScreen);
+         charCreateScreen.setVisible(true);
     }
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(CharacterCreationScreen::new);
+    public static void main(String[] args) 
+    {
+        
     }
+
+    void setVisible(boolean b) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+    
 }

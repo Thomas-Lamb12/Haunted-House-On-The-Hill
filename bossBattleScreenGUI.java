@@ -134,17 +134,13 @@ public class bossBattleScreenGUI
         attackButton.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {     
                 thePlayer.attackTarget(currentEnemy, thePlayer);
-                if (currentEnemy.isAlive()) currentEnemy.attackTarget(thePlayer);
-                if (!thePlayer.isAlive()) {
-                    battleScreen.dispose();
-                    return;
-                }
+                currentEnemy.attackTarget(thePlayer);
                 HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
                 enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
                 if(currentEnemy.getCurrentHp() <= 0)
                 {
                     new GameFinishScreen();
-                    battleScreen.dispose();
+                    battleScreen.setVisible(false);
                 }
                
                 
@@ -165,18 +161,16 @@ public class bossBattleScreenGUI
         skill1Button.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
                 thePlayer.thinkFast();
-                if (currentEnemy.isAlive()) currentEnemy.attackTarget(thePlayer);
-                if (!thePlayer.isAlive()) {
-                    battleScreen.dispose();
-                    return;
-                }
+                enemyPanel.setBackground(Color.blue);
+                enemyPanel.setBackground(Color.pink);
+                currentEnemy.attackTarget(thePlayer);
                 HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
                 enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
                 APAmount.setText(String.valueOf(thePlayer.getCurrentAp()));
                 if(currentEnemy.getCurrentHp() <= 0)
                 {
                     new GameFinishScreen();
-                    battleScreen.dispose();
+                    battleScreen.setVisible(false);
                 }
                
             });
@@ -197,18 +191,14 @@ public class bossBattleScreenGUI
         skill1Button.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
                 thePlayer.rightHook(currentEnemy, thePlayer);
-                if (currentEnemy.isAlive()) currentEnemy.attackTarget(thePlayer);
-                if (!thePlayer.isAlive()) {
-                    battleScreen.dispose();
-                    return;
-                }
+                currentEnemy.attackTarget(thePlayer);
                 HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
                 enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
                 APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
                 if(currentEnemy.getCurrentHp() <= 0)
                 {
                     new GameFinishScreen();
-                    battleScreen.dispose();
+                    battleScreen.setVisible(false);
                 }
                 
             });
@@ -229,18 +219,16 @@ public class bossBattleScreenGUI
         skill1Button.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
                 thePlayer.takeRemedy();
-                if (currentEnemy.isAlive()) currentEnemy.attackTarget(thePlayer);
-                if (!thePlayer.isAlive()) {
-                    battleScreen.dispose();
-                    return;
-                }
+                enemyPanel.setBackground(Color.green);
+                enemyPanel.setBackground(Color.pink);
+                currentEnemy.attackTarget(thePlayer);
                 HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
                 enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
                 APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
                 if(currentEnemy.getCurrentHp() <= 0)
                 {
                     new GameFinishScreen();
-                    battleScreen.dispose();
+                    battleScreen.setVisible(false);
                 }
                 
                 
@@ -262,18 +250,14 @@ public class bossBattleScreenGUI
         skill1Button.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
                 thePlayer.fullMetalJacket(currentEnemy, thePlayer);
-                if (currentEnemy.isAlive()) currentEnemy.attackTarget(thePlayer);
-                if (!thePlayer.isAlive()) {
-                    battleScreen.dispose();
-                    return;
-                }
+                currentEnemy.attackTarget(thePlayer);
                 HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
                 enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
                 APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
                 if(currentEnemy.getCurrentHp() <= 0)
                 {
                     new GameFinishScreen();
-                    battleScreen.dispose();
+                    battleScreen.setVisible(false);
                 }
                
             });
@@ -294,18 +278,16 @@ public class bossBattleScreenGUI
         skill2Button.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
                 thePlayer.underDog(currentEnemy);
-                if (currentEnemy.isAlive()) currentEnemy.attackTarget(thePlayer);
-                if (!thePlayer.isAlive()) {
-                    battleScreen.dispose();
-                    return;
-                }
+                enemyPanel.setBackground(Color.blue);
+                enemyPanel.setBackground(Color.pink);
+                currentEnemy.attackTarget(thePlayer);
                 HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
                 enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
                 APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
                 if(currentEnemy.getCurrentHp() <= 0)
                 {
                     new GameFinishScreen();
-                    battleScreen.dispose();
+                    battleScreen.setVisible(false);
                 }
                
 
@@ -326,18 +308,16 @@ public class bossBattleScreenGUI
         skill2Button.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
                 thePlayer.perfectBlock(currentEnemy);
-                if (currentEnemy.isAlive()) currentEnemy.attackTarget(thePlayer);
-                if (!thePlayer.isAlive()) {
-                    battleScreen.dispose();
-                    return;
-                }
+                enemyPanel.setBackground(Color.blue);
+                enemyPanel.setBackground(Color.pink);
+                currentEnemy.attackTarget(thePlayer);
                 HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
                 enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
                 APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
                 if(currentEnemy.getCurrentHp() <= 0)
                 {
                     new GameFinishScreen();
-                    battleScreen.dispose();
+                    battleScreen.setVisible(false);
                 }
                 
 
@@ -359,18 +339,14 @@ public class bossBattleScreenGUI
         skill2Button.addActionListener((ActionEvent e) -> {
             SwingUtilities.invokeLater(() -> {
                 thePlayer.scalpel(currentEnemy, thePlayer);
-                if (currentEnemy.isAlive()) currentEnemy.attackTarget(thePlayer);
-                if (!thePlayer.isAlive()) {
-                    battleScreen.dispose();
-                    return;
-                }
+                currentEnemy.attackTarget(thePlayer);
                 HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
                 enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
                 APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
                 if(currentEnemy.getCurrentHp() <= 0)
                 {
                     new GameFinishScreen();
-                    battleScreen.dispose();
+                    battleScreen.setVisible(false);
                 }
                
 
@@ -394,18 +370,14 @@ public class bossBattleScreenGUI
                 thePlayer.chase(currentEnemy);
                 enemyPanel.setBackground(Color.red);
                 enemyPanel.setBackground(Color.pink);
-                if (currentEnemy.isAlive()) currentEnemy.attackTarget(thePlayer);
-                if (!thePlayer.isAlive()) {
-                    battleScreen.dispose();
-                    return;
-                }
+                currentEnemy.attackTarget(thePlayer);
                 HPAmount.setText(String.valueOf(thePlayer.getCurrentHp()));
                 enemyHPAmount.setText(String.valueOf(currentEnemy.getCurrentHp()));
                 APLabel.setText(String.valueOf(thePlayer.getCurrentAp()));
                 if(currentEnemy.getCurrentHp() <= 0)
                 {
                     new GameFinishScreen();
-                    battleScreen.dispose();
+                    battleScreen.setVisible(false);
                 }
                 
             });
@@ -433,7 +405,7 @@ public class bossBattleScreenGUI
         battleScreen.add(defendPanel);
         */
         
-        GameLayout.show(battleScreen);
+        battleScreen.setVisible(true);
         
         
     }

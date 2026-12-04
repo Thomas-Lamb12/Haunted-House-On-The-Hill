@@ -19,7 +19,7 @@ public class TextBoxScreen4 {
     JButton continueButton;
     public TextBoxScreen4(Player thePlayer)
     {
-
+        
         textBoxScreen = new JFrame();
         textBoxScreen.setSize(1400,900);
         textBoxScreen.setTitle("Haunted House On The Hill");
@@ -56,12 +56,12 @@ public class TextBoxScreen4 {
         continueButtonPanel.add(continueButton);
         textBoxScreen.add(continueButtonPanel);
         continueButton.addActionListener((ActionEvent e) -> {
-            new BattleScreenGUI4(thePlayer);
-            textBoxScreen.dispose();
+            new bossBattleScreenGUI(thePlayer);
+            textBoxScreen.setVisible(false);
         });
 
         
-        GameLayout.show(textBoxScreen);
+        textBoxScreen.setVisible(true);
     }
     
 }
